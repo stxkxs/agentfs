@@ -478,10 +478,10 @@ func TestLoadTreatsANonPositiveCeilingAsTheDefault(t *testing.T) {
 	t.Parallel()
 	body := strings.Repeat("x", DefaultMaxBytes+1024)
 	root, _ := countingRoot(mapFS(map[string]string{logName: body}))
-	for _, max := range []int64{0, -1} {
-		w := Load(root, logName, Options{MaxBytes: max})
+	for _, ceiling := range []int64{0, -1} {
+		w := Load(root, logName, Options{MaxBytes: ceiling})
 		if int64(len(w.buf)) != DefaultMaxBytes {
-			t.Errorf("MaxBytes %d held %d bytes, want %d", max, len(w.buf), DefaultMaxBytes)
+			t.Errorf("MaxBytes %d held %d bytes, want %d", ceiling, len(w.buf), DefaultMaxBytes)
 		}
 	}
 }
