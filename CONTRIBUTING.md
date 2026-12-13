@@ -265,6 +265,9 @@ go build -o /tmp/agentfs .
 covering the status vocabulary, and writes every document atomically, which is what the contract asks
 of an integrator. `/tmp/agentfs validate /tmp/agentfs-workspace` reports no findings against it.
 
+`task screenshots` recaptures the README terminal frames against that demo workspace. It needs
+[vhs](https://github.com/charmbracelet/vhs).
+
 ---
 
 ## Commits

@@ -210,3 +210,9 @@ tasks:
     desc: Fill a workspace with simulated agents, as in "task demo -- /tmp/agentfs-workspace".
     cmds:
       - bash scripts/demo-agents.sh {{.CLI_ARGS}}
+
+  screenshots:
+    desc: Recapture the README terminal screenshots (requires vhs).
+    deps: [build]
+    cmds:
+      - bash scripts/capture-screenshots.sh
